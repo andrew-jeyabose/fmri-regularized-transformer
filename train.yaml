@@ -1,0 +1,20 @@
+# Transformer training configuration
+# Usage: python training/train.py --config configs/train.yaml
+
+# ── Data ─────────────────────────────────────────────────────────────────────
+data_dir:          "data/parcellated_timeseries"
+participants_file: "data/participants.csv"
+
+# ── Training ─────────────────────────────────────────────────────────────────
+k_folds:                   5
+num_epochs:                200
+batch_size:                8
+learning_rate:             1.0e-4
+weight_decay:              1.0e-4
+grad_clip:                 0.5
+early_stopping_patience:   15
+augment_prob:              0.5    # Probability per augmentation type
+
+# ── Infrastructure ───────────────────────────────────────────────────────────
+num_workers:   2
+output_dir:    "results/transformer"

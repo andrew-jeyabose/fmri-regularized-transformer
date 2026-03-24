@@ -1,0 +1,33 @@
+# Comparative study configuration
+# Usage: python training/compare.py --config configs/compare.yaml
+
+# ── Data ─────────────────────────────────────────────────────────────────────
+data_dir:          "data/parcellated_timeseries"
+participants_file: "data/participants.csv"
+
+# ── Models to compare ────────────────────────────────────────────────────────
+models:
+  - regularized_transformer
+  - cnn1d
+  - cnn2d
+  - lstm
+  - gru
+  - gcn
+  - gat
+  - cnn_lstm
+  - attention_only
+  - mlp
+
+# ── Training (same conditions for all models) ─────────────────────────────────
+k_folds:                   5
+num_epochs:                100
+batch_size:                8
+learning_rate:             1.0e-4
+weight_decay:              1.0e-4
+grad_clip:                 1.0
+early_stopping_patience:   15
+augment_prob:              0.5
+
+# ── Infrastructure ───────────────────────────────────────────────────────────
+num_workers:   2
+output_dir:    "results/comparison"

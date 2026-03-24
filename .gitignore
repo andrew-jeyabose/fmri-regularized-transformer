@@ -1,0 +1,39 @@
+# Data — never commit patient data
+data/parcellated_timeseries/
+data/participants.csv
+data/*.npy
+data/*.csv
+*.npy
+*.nii
+*.nii.gz
+
+# Model checkpoints
+*.pt
+*.pth
+results/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.eggs/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Environment
+.env
+venv/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
